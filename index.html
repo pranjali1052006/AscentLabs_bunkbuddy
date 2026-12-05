@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ef">
+    <title>Bunk Buddy — Attendance calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="calculator.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Bunk Buddy home">
+          <span class="brand-mark" aria-hidden="true">B</span>
+          <span>Bunk Buddy</span>
+        </a>
+        <span class="topbar-note"><span class="live-dot"></span> Your attendance, at a glance</span>
+      </header>
+
+      <section class="calculator" aria-labelledby="page-title">
+        <div class="intro">
+          <p class="eyebrow">THE CLASSROOM COUNT</p>
+          <h1 id="page-title">Plan your next <span>bunk.</span></h1>
+          <p class="intro-copy">A little attendance math now. A lot less panic later.</p>
+        </div>
+
+        <div class="calculator-grid">
+          <form class="input-panel" id="attendance-form" novalidate>
+            <div class="panel-heading">
+              <span class="step-number">01</span>
+              <div>
+                <h2>Your numbers</h2>
+                <p>Use your current semester totals.</p>
+              </div>
+            </div>
+
+            <label class="field" for="total-classes">
+              <span class="field-label">Total classes held</span>
+              <span class="input-wrap">
+                <input id="total-classes" name="total" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 40" required aria-describedby="input-guidance">
+                <span class="input-suffix">classes</span>
+              </span>
+            </label>
+
+            <label class="field" for="attended-classes">
+              <span class="field-label">Classes you attended</span>
+              <span class="input-wrap">
+                <input id="attended-classes" name="attended" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 30" required aria-describedby="input-guidance">
+                <span class="input-suffix">classes</span>
+              </span>
+            </label>
+
+            <p class="form-message" id="input-guidance" aria-live="polite">Enter whole numbers. Attended classes can't exceed classes held.</p>
+            <div class="threshold-note">
+              <span class="threshold-icon" aria-hidden="true">✓</span>
+              <span><strong>75% is the safe line.</strong> We'll help you stay on it.</span>
+            </div>
+          </form>
+
+          <section class="result-panel" aria-labelledby="result-heading" aria-live="polite">
+            <div class="result-topline">
+              <span class="step-number step-number-light">02</span>
+              <span class="result-label" id="result-heading">YOUR ATTENDANCE</span>
+            </div>
+            <div class="percentage-row">
+              <span class="percentage" id="percentage">—</span>
+              <span class="percentage-unit">%</span>
+            </div>
+            <div class="meter" role="progressbar" aria-label="Attendance percentage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span class="meter-fill" id="meter-fill"></span>
+              <span class="meter-marker" aria-hidden="true"></span>
+            </div>
+            <div class="meter-labels"><span>0%</span><span>75% required</span><span>100%</span></div>
+
+            <div class="result-divider"></div>
+            <div class="action-result">
+              <span class="action-icon" id="action-icon" aria-hidden="true">✦</span>
+              <div>
+                <p class="action-title" id="action-title">Your game plan</p>
+                <p class="action-copy" id="action-copy">Add your class totals to see where you stand.</p>
+              </div>
+            </div>
+            <p class="result-footnote">Based on the usual 75% attendance requirement.</p>
+          </section>
+        </div>
+
+        <footer class="page-footer">
+          <span>Made for the “can I skip today?” moment.</span>
+          <span class="footer-star" aria-hidden="true">✳</span>
+        </footer>
+      </section>
+    </main>
+  </body>
+</html>
